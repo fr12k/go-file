@@ -25,13 +25,12 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      # to support custom-gcl golangci-lint module system check https://github.com/golangci/golangci-lint-action/issues/1076
-      - name: Run golangci-lint
-        uses: containifyci/.github/github-actions/golangci-lint@main
       - name: Build
         run: |
           go build ./...
-
+      # to support custom-gcl golangci-lint module system check https://github.com/golangci/golangci-lint-action/issues/1076
+      - name: Run golangci-lint
+        uses: containifyci/.github/github-actions/golangci-lint@main
       - name: Test
         run: |
           go clean -testcache
