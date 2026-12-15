@@ -7,7 +7,8 @@ install:
 
 # this compile the custom linter `goflink-golint` into the `build` only once
 build/custom-gcl:
-	go tool golangci-lint custom
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+	golangci-lint custom
 
 lint: build/custom-gcl
 	./build/custom-gcl run ./...

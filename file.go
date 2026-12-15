@@ -105,7 +105,6 @@ func NewWriter(filePath string) *File {
 }
 
 func NewWriterBuffer(w io.Writer, filePath string) *File {
-	//nolint:unparam // the param error is only needed to satisfy the func interface
 	writer := func() (*Writer, error) {
 		dir := filepath.Dir(filePath)
 		filename := filepath.Base(filePath)
@@ -117,7 +116,6 @@ func NewWriterBuffer(w io.Writer, filePath string) *File {
 }
 
 func NewWriterError(err error) *File {
-	//nolint:unparam // the param *Writer is only needed to satisfy the func interface
 	writer := func() (*Writer, error) {
 		return nil, err
 	}
